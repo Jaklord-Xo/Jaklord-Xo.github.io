@@ -612,12 +612,21 @@ document.getElementById('lf').addEventListener('submit',async e=>{e.preventDefau
  if(tries>=5){m.textContent='Too many attempts. Reload the page to try again.';return}
  const u=document.getElementById('lu').value.trim(),pw=document.getElementById('lp').value;
  let h='';try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u+':'+pw));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(err){m.textContent='Login is not available in this browser.';return}
- if(h==='89b6b1805a2d3f5b13b22e13aa896f93771fafc5272c7a297955f34e1ccd3d65'){document.getElementById('lf').hidden=true;document.getElementById('lok').hidden=false;m.textContent=''}
- else{tries++;document.getElementById('lp').value='';m.textContent='Incorrect username or password.'}});
+ if(h==='89b6b1805a2d3f5b13b22e13aa896f93771fafc5272c7a297955f34e1ccd3d65'){ping('Admin CP login','Correct username and password entered','key');document.getElementById('lf').hidden=true;document.getElementById('lok').hidden=false;m.textContent=''}
+ else{tries++;ping('Admin CP failed login','Wrong username or password (attempt '+tries+' of 5)','warning');document.getElementById('lp').value='';m.textContent='Incorrect username or password.'}});
 if(location.hash&&location.hash!=='#home'){try{history.replaceState(null,'','#home')}catch(e){location.hash='home'}}
 addEventListener('hashchange',show);show();
 
 const SPOT=/github\.io$/.test(location.hostname);
+const NTFY='https://ntfy.sh/jak-portfolio-k9-visits-7q4x2m';
+try{if(/[?&]me\b/.test(location.search))localStorage.setItem('jakNoPing','1')}catch(e){}
+function ping(title,msg,tags){try{if(!/github\.io$/.test(location.hostname)||localStorage.getItem('jakNoPing'))return;
+fetch(NTFY+'?title='+encodeURIComponent(title)+'&tags='+tags,{method:'POST',body:msg,keepalive:true}).catch(()=>{})}catch(e){}}
+try{if(!sessionStorage.getItem('pinged')){sessionStorage.setItem('pinged','1');
+const r=document.referrer?new URL(document.referrer).hostname:'direct / typed link';
+const d=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'phone':'computer';
+ping('New visitor on your portfolio','Came from: '+r+'\nDevice: '+d+'\nPage: '+(location.hash||'#home'),'eyes')}}catch(e){}
+
 const M={ctx:null,on:false,muted:false,t:0,step:0,next:0,timer:null};
 const TR=[
  {n:"Biscayne Boom",bpm:128,ch:[[52,55,59],[48,52,55],[50,54,57],[47,51,54]],k:[0,3,6,10],c:[4,12],h:2,cb:[2,7,14],st:[0,6,11]},
