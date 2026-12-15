@@ -471,7 +471,7 @@ nav div a:hover{color:var(--hot)}
 .links div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:16px 18px;background:#12305a}
 .links span{color:#ffd76a;font-size:14px}
 .links .todo{color:#8fa2c2;font-style:italic}
-footer{background:var(--deep);color:#8fa2c2;font-size:14px;padding:20px max(5vw,16px) 84px;border-top:1px solid #24467a}
+footer{background:var(--deep);color:#8fa2c2;font-size:14px;padding:20px max(5vw,16px) 220px;border-top:1px solid #24467a}
 @media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band contact" id="contact" data-page="contact">
@@ -529,6 +529,19 @@ footer{background:var(--deep);color:#8fa2c2;font-size:14px;padding:20px max(5vw,
 #mp button[aria-pressed=true]{color:#ffc72c}
 #mp svg{width:20px;height:20px;fill:currentColor}
 </style>
+<style>
+#sp{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:50;width:min(340px,calc(100vw - 32px));background:#0b2545;border:1px solid #24467a;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);overflow:hidden}
+#sp header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 6px 6px 16px;color:#eef2f8;font-size:14px}
+#sp header b{color:#ffc72c}
+#sp button{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#eef2f8;font:600 14px Inter,sans-serif;cursor:pointer}
+#sp button:hover{background:#12305a}
+#sp iframe{display:block;width:100%;height:152px;border:0}
+#sp.min{width:auto}#sp.min iframe{display:none}
+</style>
+<div id="sp" hidden role="region" aria-label="Spotify playlist player">
+  <header><span><b>Jak's playlist</b> · press play</span><button id="spt" aria-expanded="true">Hide</button></header>
+  <iframe title="Jak's Spotify playlist" data-src="https://open.spotify.com/embed/playlist/3NG7Z6IPLGEMBtJOtjGNRY?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
 <div id="mp" role="region" aria-label="Music player">
   <span id="mpt"><b>Music</b> · click to play</span>
   <button id="mpp" aria-label="Play music"><svg viewBox="0 0 24 24"><path id="mpi" d="M7 4l13 8-13 8z"/></svg></button>
@@ -616,6 +629,7 @@ document.getElementById('lf').addEventListener('submit',async e=>{e.preventDefau
 if(location.hash&&location.hash!=='#home'){try{history.replaceState(null,'','#home')}catch(e){location.hash='home'}}
 addEventListener('hashchange',show);show();
 
+const SPOT=/github\.io$/.test(location.hostname);
 const M={ctx:null,on:false,muted:false,t:0,step:0,next:0,timer:null};
 const TR=[
  {n:"Biscayne Boom",bpm:128,ch:[[52,55,59],[48,52,55],[50,54,57],[47,51,54]],k:[0,3,6,10],c:[4,12],h:2,cb:[2,7,14],st:[0,6,11]},
@@ -644,7 +658,9 @@ function stop(){clearInterval(M.timer);M.on=false;ui()}
 mpp.addEventListener('click',e=>{e.stopPropagation();M.on?stop():start()});
 document.getElementById('mps').addEventListener('click',e=>{e.stopPropagation();M.t=(M.t+1)%TR.length;M.step=0;start()});
 mpm.addEventListener('click',e=>{e.stopPropagation();if(!M.ctx)init();M.muted=!M.muted;M.out.gain.value=M.muted?0:0.6;mpm.setAttribute('aria-pressed',M.muted);mpm.setAttribute('aria-label',M.muted?'Unmute':'Mute');mpw.style.display=M.muted?'none':''});
-let first=true;document.addEventListener('pointerdown',e=>{if(!first||e.target.closest('#mp'))return;first=false;if(!M.on&&!M.muted)start()});
+if(SPOT){document.getElementById('mp').style.display='none';const sp=document.getElementById('sp'),fr=sp.querySelector('iframe'),bt=document.getElementById('spt');fr.src=fr.dataset.src;sp.hidden=false;
+bt.addEventListener('click',()=>{const m=sp.classList.toggle('min');bt.textContent=m?'Show':'Hide';bt.setAttribute('aria-expanded',String(!m))})}
+let first=true;document.addEventListener('pointerdown',e=>{if(SPOT||!first||e.target.closest('#mp'))return;first=false;if(!M.on&&!M.muted)start()});
 const TM=[
  {"text": "Justin is a hardworking teammate that is easy to work with and gets the job done right. The type of co-worker you know you can trust to help you or give you the right information when you need a hand.", "by": "Norland · Coworker at Collins Aerospace · 2024–25"}
 ];
