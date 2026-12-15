@@ -140,6 +140,8 @@ nav div a:hover{color:var(--hot)}
     <h2>Explore.</h2>
     <div class="cards" id="cards"></div>
 <style>
+.spl{display:grid;gap:14px;justify-items:start}
+.spl iframe{width:100%;height:380px;border:0;border-radius:14px}
 .songs{display:grid;gap:2px;margin-top:8px}
 .song{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--deep);color:#eef2f8;padding:16px 20px}
 .song b{font-family:"Space Grotesk",sans-serif;font-size:19px;display:block}
@@ -148,9 +150,10 @@ nav div a:hover{color:var(--hot)}
 .sl{display:flex;gap:8px}
 .sl a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--hot);color:#0b2545;font-weight:600;text-decoration:none}
 </style>
-    <h2 style="margin-top:56px">My Miami Playlist.</h2>
-    <p style="margin:0 0 8px;color:var(--soft)">Classic Miami hip hop, clean versions. Each button opens a search for the song.</p>
-    <div class="songs"><div class="song"><div><b>Take It to da House</b><small>Trick Daddy feat. Trina &amp; Slip-N-Slide Express · 2001</small><p class="why">Motivational music to keep me going.</p></div><div class="sl"><a href="https://www.youtube.com/results?search_query=Trick+Daddy+Take+It+to+da+House+clean">YouTube</a><a href="https://open.spotify.com/search/Trick%20Daddy%20Take%20It%20to%20da%20House%20clean">Spotify</a></div></div><div class="song"><div><b>Hustlin'</b><small>Rick Ross · 2006</small><p class="why">Keeps me focused and in my zone to keep going and to provide for my family and personal needs.</p></div><div class="sl"><a href="https://www.youtube.com/results?search_query=Rick+Ross+Hustlin+clean">YouTube</a><a href="https://open.spotify.com/search/Rick%20Ross%20Hustlin%20clean">Spotify</a></div></div><div class="song"><div><b>All I Do Is Win</b><small>DJ Khaled · 2010</small><p class="why">Reminds me to stay confident and keep putting in the work until every goal pays off.</p></div><div class="sl"><a href="https://www.youtube.com/results?search_query=DJ+Khaled+All+I+Do+Is+Win+clean">YouTube</a><a href="https://open.spotify.com/search/DJ%20Khaled%20All%20I%20Do%20Is%20Win%20clean">Spotify</a></div></div></div>
+    <h2 style="margin-top:56px">My Spotify Playlist.</h2>
+    <p style="margin:0 0 12px;color:var(--soft)">Music that keeps me going. Log in to Spotify for full songs, or open it in the app.</p>
+    <div class="spl"><iframe id="spHome" title="Jak's Spotify playlist" data-src="https://open.spotify.com/embed/playlist/3NG7Z6IPLGEMBtJOtjGNRY?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" hidden></iframe>
+    <a class="btn main" href="https://open.spotify.com/playlist/3NG7Z6IPLGEMBtJOtjGNRY">Open in Spotify</a></div>
   </div>
 </section>
 </div>
@@ -658,7 +661,7 @@ function stop(){clearInterval(M.timer);M.on=false;ui()}
 mpp.addEventListener('click',e=>{e.stopPropagation();M.on?stop():start()});
 document.getElementById('mps').addEventListener('click',e=>{e.stopPropagation();M.t=(M.t+1)%TR.length;M.step=0;start()});
 mpm.addEventListener('click',e=>{e.stopPropagation();if(!M.ctx)init();M.muted=!M.muted;M.out.gain.value=M.muted?0:0.25;mpm.setAttribute('aria-pressed',M.muted);mpm.setAttribute('aria-label',M.muted?'Unmute':'Mute');mpw.style.display=M.muted?'none':''});
-if(SPOT){document.getElementById('mp').style.display='none';const sp=document.getElementById('sp'),fr=sp.querySelector('iframe'),bt=document.getElementById('spt');fr.src=fr.dataset.src;sp.hidden=false;
+if(SPOT){const h=document.getElementById('spHome');h.src=h.dataset.src;h.hidden=false;document.getElementById('mp').style.display='none';const sp=document.getElementById('sp'),fr=sp.querySelector('iframe'),bt=document.getElementById('spt');fr.src=fr.dataset.src;sp.hidden=false;
 bt.addEventListener('click',()=>{const m=sp.classList.toggle('min');bt.textContent=m?'Show':'Hide';bt.setAttribute('aria-expanded',String(!m))})}
 let first=true;document.addEventListener('pointerdown',e=>{if(SPOT||!first||e.target.closest('#mp'))return;first=false;if(!M.on&&!M.muted)start()});
 const TM=[
