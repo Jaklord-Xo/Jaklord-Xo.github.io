@@ -500,8 +500,8 @@ footer{background:var(--deep);color:#8fa2c2;font-size:14px;padding:20px max(5vw,
   </div>
 </section>
 <style>
-#flags{position:fixed;inset:0;z-index:40;pointer-events:none;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3vh 3vw;padding:0 8vw;opacity:.07}
-#flags svg{height:min(30vh,21vw);width:auto}
+#flags{position:fixed;inset:0;z-index:40;pointer-events:none;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:2vh;opacity:.07}
+#flags svg{height:21vh;width:auto;max-width:90vw;flex:none}
 :root[data-theme=dark] #flags{opacity:.12}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) #flags{opacity:.12}}
 </style>
