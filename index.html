@@ -30,12 +30,14 @@ nav a[aria-current=page]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3p
 <style>
 nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
 .ff{position:relative;display:inline-flex;align-items:center;gap:2px;cursor:pointer;user-select:none}
-.ff .fx{display:block;overflow:visible}
+.ff .fx{display:block;overflow:visible;animation:hop 1.1s ease-in-out infinite}
 .ff .orb{transform-box:fill-box;transform-origin:center;animation:orb 1.2s ease-in-out both}
 .ff .bm{position:absolute;left:30px;top:50%;height:8px;margin-top:-6px;width:0;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#fff6c8,#ffc72c);box-shadow:0 0 10px 3px rgba(255,199,44,.8);animation:bm 2.2s ease-out 1.2s both}
-.ff .ot{font:700 14px/1.3 "Space Grotesk",sans-serif;max-width:min(62vw,380px);color:#0b2545;background:var(--hot);padding:3px 10px;border-radius:999px;margin-left:4px;opacity:0;animation:ot .9s cubic-bezier(.3,1.6,.5,1) 1.5s both}
+.ff .ot{font:700 14px/1.3 "Space Grotesk",sans-serif;max-width:min(62vw,380px);color:#0b2545;background:var(--hot);padding:3px 10px;border-radius:999px;margin-left:4px;opacity:0;animation:ot .9s cubic-bezier(.3,1.6,.5,1) 1.5s both,bob 1.1s ease-in-out 2.4s infinite}
 @keyframes orb{0%{transform:scale(0)}60%{transform:scale(1.6)}80%{transform:scale(1)}100%{transform:scale(1.3)}}
 @keyframes bm{0%{width:0;opacity:1}25%{width:120px;opacity:1}70%{width:120px;opacity:1}100%{width:120px;opacity:0}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes ot{0%{opacity:0;transform:translateY(-14px) scale(.6)}45%{opacity:1;transform:translateY(4px) scale(1.08)}65%{transform:translateY(-3px) scale(.97)}82%{transform:translateY(1px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ff .ot{opacity:1}.ff .bm{display:none}}
 nav b{font-family:"Space Grotesk",sans-serif;font-size:18px}
