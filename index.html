@@ -24,6 +24,7 @@ a{color:inherit}
 nav a[aria-current=page]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px var(--hot)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script data-goatcounter="https://jaklord.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -36,8 +37,8 @@ nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:
 .ff .ot{font:700 14px/1.3 "Space Grotesk",sans-serif;max-width:min(62vw,380px);color:#0b2545;background:var(--hot);padding:3px 10px;border-radius:999px;margin-left:4px;opacity:0;animation:ot .9s cubic-bezier(.3,1.6,.5,1) 1.5s both,bob 1.1s ease-in-out 2.4s infinite}
 @keyframes orb{0%{transform:scale(0)}60%{transform:scale(1.6)}80%{transform:scale(1)}100%{transform:scale(1.3)}}
 @keyframes bm{0%{width:0;opacity:1}25%{width:120px;opacity:1}70%{width:120px;opacity:1}100%{width:120px;opacity:0}}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-8px) rotate(-2deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-5px) rotate(2deg)}}
 @keyframes ot{0%{opacity:0;transform:translateY(-14px) scale(.6)}45%{opacity:1;transform:translateY(4px) scale(1.08)}65%{transform:translateY(-3px) scale(.97)}82%{transform:translateY(1px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ff .ot{opacity:1}.ff .bm{display:none}}
 nav b{font-family:"Space Grotesk",sans-serif;font-size:18px}
@@ -619,7 +620,8 @@ const show=()=>{const h=location.hash.slice(1);const cur=pages.includes(h)?h:'ho
  window.scrollTo(0,0)};
 {let visits=1;try{visits=(+localStorage.getItem('jkVisits')||0)+1;localStorage.setItem('jkVisits',visits)}catch(e){}
 const JOKES=["I'd tell you a UDP joke, but you might not get it.","I'm reading a book on anti-gravity. Can't put it down.","My firewall and I have healthy boundaries.","Why did the plane get sent to its room? Bad altitude."];
-const MSG=()=>['Open to work','Your visits here: '+visits,JOKES[Math.floor(Math.random()*JOKES.length)]];
+let total=null;if(/github\.io$/.test(location.hostname)){fetch('https://jaklord.goatcounter.com/counter/TOTAL.json').then(x=>x.ok?x.json():null).then(d=>{if(d&&d.count)total=String(d.count)}).catch(()=>{})}
+const MSG=()=>['Open to work',total?'Site visits: '+total:'Your visits here: '+visits,JOKES[Math.floor(Math.random()*JOKES.length)]];
 let last='';const pickMsg=()=>{const m=MSG();let x;do{x=m[Math.floor(Math.random()*m.length)]}while(x===last&&m.length>1);last=x;return x};
 const run=()=>{const f=document.getElementById('ff');const c=f.cloneNode(true);const x=pickMsg();c.querySelector('.ot').textContent=x;c.setAttribute('aria-label','Fighter fires an energy blast that reveals: '+x);f.replaceWith(c);c.addEventListener('click',()=>{clearTimeout(t);run()});t=setTimeout(run,6000)};
 let t;run()}
