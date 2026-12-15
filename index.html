@@ -553,10 +553,11 @@ const show=()=>{const h=location.hash.slice(1);const cur=pages.includes(h)?h:'ho
  document.querySelectorAll('nav div a').forEach(a=>a.getAttribute('href')==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  window.scrollTo(0,0)};
 {let visits=1;try{visits=(+localStorage.getItem('jkVisits')||0)+1;localStorage.setItem('jkVisits',visits)}catch(e){}
-const JOKES=["I'd tell you a UDP joke, but you might not get it.","I'm reading a book on anti-gravity. Can't put it down.","My firewall and I have healthy boundaries.","Why did the plane get sent to its room? Bad altitude."];let j=0;
-const MSG=()=>['Open to work','Your visits here: '+visits,JOKES[j++%JOKES.length]];
-let i=0;const run=()=>{const f=document.getElementById('ff');const c=f.cloneNode(true);const m=MSG();c.querySelector('.ot').textContent=m[i%m.length];c.setAttribute('aria-label','Fighter fires an energy blast that reveals: '+m[i%m.length]);f.replaceWith(c);c.addEventListener('click',()=>{clearTimeout(t);i++;run()});i++;t=setTimeout(run,6000)};
-let t=setTimeout(run,6000);document.getElementById('ff').addEventListener('click',()=>{clearTimeout(t);i++;run()});i=1}
+const JOKES=["I'd tell you a UDP joke, but you might not get it.","I'm reading a book on anti-gravity. Can't put it down.","My firewall and I have healthy boundaries.","Why did the plane get sent to its room? Bad altitude."];
+const MSG=()=>['Open to work','Your visits here: '+visits,JOKES[Math.floor(Math.random()*JOKES.length)]];
+let last='';const pickMsg=()=>{const m=MSG();let x;do{x=m[Math.floor(Math.random()*m.length)]}while(x===last&&m.length>1);last=x;return x};
+const run=()=>{const f=document.getElementById('ff');const c=f.cloneNode(true);const x=pickMsg();c.querySelector('.ot').textContent=x;c.setAttribute('aria-label','Fighter fires an energy blast that reveals: '+x);f.replaceWith(c);c.addEventListener('click',()=>{clearTimeout(t);run()});t=setTimeout(run,6000)};
+let t;run()}
 let tries=0;
 document.getElementById('lf').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('lm');
  if(tries>=5){m.textContent='Too many attempts. Reload the page to try again.';return}
