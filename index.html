@@ -730,7 +730,8 @@ if(SPOT){const h=document.getElementById('spHome');h.src=h.dataset.src;h.hidden=
 bt.addEventListener('click',()=>{const m=sp.classList.toggle('min');bt.textContent=m?'Show':'Hide';bt.setAttribute('aria-expanded',String(!m))})}
 let first=true;document.addEventListener('pointerdown',e=>{if(SPOT||!first||e.target.closest('#mp'))return;first=false;if(!M.on&&!M.muted)start()});
 const TM=[
- {"text": "Justin is a hardworking teammate that is easy to work with and gets the job done right. The type of co-worker you know you can trust to help you or give you the right information when you need a hand.", "by": "Norland · Coworker at Collins Aerospace · 2024–25"}
+ {"text": "Justin is a hardworking teammate that is easy to work with and gets the job done right. The type of co-worker you know you can trust to help you or give you the right information when you need a hand.", "by": "Norland · Coworker at Collins Aerospace · 2024–25"},
+ {"text": "Worked with Justin for a while. He’s very focused and adamant when doing tasks. Always makes sure a problem has a solution and undoubtedly a positive individual you want around yourself and/or your team!", "by": "Steven Rios · Customer"}
 ];
 const tmEl=document.getElementById('tm');
 tmEl.innerHTML='<blockquote class="ex"><span class="tag">Example template</span>\u201cWork experience with me and/or management over me posted here.\u201d<cite>Test \u00b7 I worked with him \u00b7 At this company\u2019s name</cite><cite style="margin-top:4px">Supervisor \u00b7 at this year</cite></blockquote>'+(TM.length?TM.map(t=>`<blockquote>\u201c${t.text}\u201d<cite>${t.by}</cite></blockquote>`).join(''):'<blockquote class="none">Testimonials from past supervisors, coworkers and shipmates will appear here as they come in.</blockquote>');
