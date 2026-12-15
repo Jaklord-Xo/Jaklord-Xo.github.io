@@ -52,6 +52,24 @@ nav div a:hover{color:var(--hot)}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
 .btn.main{background:var(--hot);border-color:var(--hot);color:#0b2545}
 .tr{margin:28px 0 0;padding:14px 18px;border-left:4px solid var(--hot);background:var(--panel);border-radius:0 10px 10px 0;font-size:18px;font-style:italic;color:var(--ink);max-width:640px}.tr cite{display:block;margin-top:6px;font-size:13px;font-style:normal;color:var(--soft)}.tr[style*="255,255,255"] cite{color:#c9d6ea}.tr .def{display:block;margin-top:10px;font-size:14px;font-style:normal;line-height:1.5}.tr .def b{color:light-dark(#8a5a00,#ffc72c)}.tr[style*="255,255,255"] .def b{color:#ffc72c}
+.gopen{padding-top:8px}
+.gpost{position:relative;background:var(--panel);border:2px solid var(--hot);border-radius:20px;padding:clamp(22px,4vw,44px);box-shadow:0 18px 40px rgba(11,37,69,.12)}
+.gtag{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px}
+.gtag span{background:var(--hot);color:#0b2545;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:14px;padding:6px 14px;border-radius:999px}
+.gtag time{color:var(--soft);font-size:14px}
+.gpost>h2{font-size:clamp(28px,4.4vw,46px);margin-bottom:12px}
+.glead{font-size:18px;max-width:760px;margin:0 0 26px}
+.ggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.ggrid h3{font-size:22px;margin:0 0 10px}
+.ggrid .pts{margin-bottom:22px}
+.gwins{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:w}
+.gwins li{counter-increment:w;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px;background:var(--bg);border-radius:12px;padding:12px 14px}
+.gwins li::before{content:counter(w);grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deep);color:var(--hot);font-weight:800;font-size:14px}
+.gwins b{font-size:16px}
+.gwins span{font-size:14.5px;color:var(--soft);line-height:1.45}
+.gcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.gcta .btn{margin-top:0}
+@media(max-width:860px){.ggrid{grid-template-columns:1fr}}
 .facts{display:flex;flex-wrap:wrap;gap:20px 36px;margin-top:36px}
 .facts div{font-size:14px;color:var(--soft)}
 .facts strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:28px;color:var(--ink)}
@@ -128,6 +146,49 @@ nav div a:hover{color:var(--hot)}
 @media(max-width:860px){.glance,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.glance,.cards{grid-template-columns:1fr}}
 </style>
+<section class="band gopen" id="grand-opening">
+  <div class="wrap"><article class="gpost">
+    <div class="gtag"><span>Grand Opening</span><time datetime="2026-12-15">December 15, 2026</time></div>
+    <h2>Welcome to My Portfolio. It's Officially Open.</h2>
+    <p class="glead">Thanks for stopping by. This site is my home base as I move from the flight deck and the aerospace repair shop into cybersecurity. Here's who I am, what I've been working on and what I can bring to your team.</p>
+    <div class="ggrid">
+      <div>
+        <h3>Who I Am.</h3>
+        <ul class="pts">
+          <li>Justin "Jak" Kruythoff, a U.S. Navy veteran from Pembroke Pines, FL.</li>
+          <li>Served aboard USS Theodore Roosevelt (CVN-71) and deployed in 2015 in support of Operation Inherent Resolve.</li>
+          <li>Spent 5+ years as a mechanical repair technician at FAA Part 145 aerospace repair stations.</li>
+          <li>Now training to become a SOC / security analyst, and still open to aviation maintenance roles.</li>
+        </ul>
+        <h3>My Skillsets.</h3>
+        <ul class="pts">
+          <li><b>Security operations:</b> SIEM, IDS / IPS, Suricata and the NIST incident response lifecycle.</li>
+          <li><b>Networks:</b> Wireshark, tcpdump, Nmap, TCP/IP and wireless security.</li>
+          <li><b>Systems and scripting:</b> Linux command line, SQL, Python and PowerShell.</li>
+          <li><b>Aviation maintenance:</b> overhaul and repair to OEM manuals, precision measuring and electrical testing, zero-defect quality.</li>
+          <li><b>How I work:</b> follow procedures to the letter, document everything and stay calm under pressure.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Recent Accomplishments.</h3>
+        <ol class="gwins">
+          <li><b>Google Cybersecurity Certificate</b><span>Completed all eight courses, from networks and Linux to SIEM tools and Python automation.</span></li>
+          <li><b>CompTIA Security+ coursework</b><span>Finished the full SY0-701 program on Coursera in October 2026, with perfect scores on the Course 1 assessments.</span></li>
+          <li><b>TryHackMe SOC Level 1</b><span>Working through hands-on SOC analyst labs in log analysis, traffic analysis and phishing investigation.</span></li>
+          <li><b>Incident response project</b><span>Wrote an incident handler's journal for a ransomware attack on a healthcare clinic, following the NIST lifecycle.</span></li>
+          <li><b>Python on Boot.dev</b><span>Started building my scripting skills toward automating security tasks.</span></li>
+          <li><b>Mechanical Repair Technician III</b><span>Overhauled Boeing 737NG integrated drive generators at Collins Aerospace to zero-defect standards.</span></li>
+          <li><b>This website</b><span>Launched my own portfolio on GitHub Pages, with my resume, references and a hiring survey.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="gcta">
+      <a class="btn main" href="https://drive.google.com/file/d/17NAVjnFoN3xLyf7ozoScDHV9AqECqQW1/view?usp=drivesdk">Open my resume (PDF)</a>
+      <a class="btn" href="#hiring">Hiring? Take the survey</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </article></div>
+</section>
 <section class="band" style="padding-top:0">
   <div class="wrap">
     <h2>At a Glance.</h2>
