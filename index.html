@@ -58,7 +58,7 @@ nav div a:hover{color:var(--hot)}
 </style>
 <nav>
   <span style="display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap"><a href="#home" style="text-decoration:none"><b>Justin Kruythoff</b></a><span class="ff" id="ff" title="Click for the next message" role="img" aria-label="Fighter fires an energy blast that reveals: Open to work"><svg class="fx" viewBox="0 0 34 36" width="30" height="32" aria-hidden="true"><ellipse cx="14" cy="34.5" rx="10" ry="1.5" fill="#0b2545" opacity=".2"/><path d="M9 22 L5 33 L9 33 L12 25 Z" fill="#0b2545"/><path d="M16 22 L22 32 L18 33 L13 25 Z" fill="#12305a"/><path d="M4 32.5h6v1.8H4zM17 32h6v1.8h-6z" fill="#3a2a1a"/><path d="M8 13 Q13 11 17 13 L18 23 L8 23 Z" fill="#0b2545"/><rect x="7.5" y="20" width="11" height="2.4" rx="1" fill="#ffc72c"/><path d="M15 14.5 L26 16 L26 19 L15 18.5 Z" fill="#12305a"/><circle cx="27" cy="17.5" r="2" fill="#8d5524"/><circle cx="12.5" cy="8" r="4.6" fill="#8d5524"/><path d="M7.8 7.5 Q8 2.5 13 2.8 Q17.5 3 17.3 6.5 Q15 5 12 5.6 Q9.6 6 7.8 7.5Z" fill="#1b1b1b"/><path d="M10 10.8 Q12.5 12.6 15.5 10.6 Q15 13 12.5 13 Q10.4 13 10 10.8Z" fill="#1b1b1b"/><circle cx="15" cy="7.8" r=".7" fill="#1b1b1b"/><circle class="orb" cx="30.5" cy="17.5" r="2.6" fill="#ffe58a"/></svg><span class="bm"></span><span class="ot">Open to work</span></span></span>
-  <div><a href="#home">Home</a><a href="#path">Path</a><a href="#training">Training</a><a href="#skills">Skills</a><a href="#work">Current Work</a><a href="#experience">Experience</a><a href="#photos">Photos</a><a href="#references">References</a><a href="#hiring">Career/Hiring</a><a href="#contact">Contact</a><a id="admincp" href="#admin">Admin CP</a></div>
+  <div><a href="#home">Home</a><a href="#about">About Me</a><a href="#path">Path</a><a href="#training">Training</a><a href="#skills">Skills</a><a href="#work">Current Work</a><a href="#experience">Experience</a><a href="#photos">Photos</a><a href="#references">References</a><a href="#hiring">Career/Hiring</a><a href="#contact">Contact</a><a id="admincp" href="#admin">Admin CP</a></div>
 </nav>
 <style>
 .rs{background:var(--hot);color:#0b2545;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:center;padding:10px max(5vw,16px);font-size:16px;text-align:center}
@@ -169,6 +169,51 @@ nav div a:hover{color:var(--hot)}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
 </style>
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,4vw,48px);align-items:start}
+.about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.about .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.about .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.about h3{font-size:20px;margin-bottom:6px}
+@media(max-width:860px){.about,.about .cols{grid-template-columns:1fr}.about img{max-width:360px}}
+</style>
+<section class="band" id="about" data-page="about">
+  <div class="wrap">
+    <h2>About Me.</h2>
+    <div class="about">
+      <div>
+        <img src="photos/me1.jpg" alt="Justin Kruythoff">
+        <ul class="pts" style="font-size:17px">
+          <li>Justin Kruythoff, but most people call me Jak</li>
+          <li>Born and raised in Broward County, living in Pembroke Pines, FL</li>
+        </ul>
+      </div>
+      <div class="cols">
+        <div class="card"><h3>Who I Am</h3><ul class="pts">
+          <li>U.S. Navy veteran who served on the flight deck of USS Theodore Roosevelt</li>
+          <li>Aviation maintenance technician with 5+ years in aerospace MRO</li>
+          <li>Moving into cybersecurity, with the Google Cybersecurity Certificate done and Security+ next</li>
+        </ul></div>
+        <div class="card"><h3>How I Work</h3><ul class="pts">
+          <li>Follow the manual, check the work and document everything</li>
+          <li>Safety first, from flight deck habits to zero-defect repair stations</li>
+          <li>Easy to work with and quick to lend a hand</li>
+        </ul></div>
+        <div class="card"><h3>What Drives Me</h3><ul class="pts">
+          <li>Providing for my family</li>
+          <li>Building a long-term career in cybersecurity</li>
+          <li>Always learning, from TryHackMe labs to Python on Boot.dev</li>
+        </ul></div>
+        <div class="card"><h3>Outside of Work</h3><ul class="pts">
+          <li>Gaming, including co-leading an Old School RuneScape clan</li>
+          <li>Magic: The Gathering and tabletop D&amp;D</li>
+          <li>Classic Miami hip hop</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band dark" id="path" data-page="path">
   <div class="wrap">
     <h2>Discipline Built on Aircraft, Applied to Networks.</h2>
@@ -532,6 +577,7 @@ const glance=[
 ];
 document.getElementById('glance').innerHTML=glance.map(g=>`<div><span>${g[0]}</span><b>${g[1]}</b></div>`).join('');
 const cards=[
+ ["about","About Me","Who I am, how I work and what drives me."],
  ["path","My Path","How the Navy and aerospace repair work led me to cybersecurity."],
  ["experience","Experience","Every role with dates, employers and what I did."],
  ["training","Training","Certificates, coursework, labs and military schools."],
